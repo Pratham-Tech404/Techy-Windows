@@ -6,7 +6,7 @@
 #
 # Needs the private key made by make-keys.ps1, and for -Publish the GitHub
 # CLI (gh), signed in. Installed copies find the release within an hour.
-# Since 1.4.0 always with -Arm64: ARM copies look for update-arm64.json in the
+# Since 1.4.0 always with -Arm64: ARM copies look for dynamic-islet-update-arm64.json in the
 # newest release, and find no update in one without it.
 param(
     [Parameter(Mandatory = $true)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
@@ -19,7 +19,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
-if (-not $Keys) { $Keys = Join-Path (Split-Path $root) 'PixelPerch-Keys' }
+if (-not $Keys) { $Keys = Join-Path (Split-Path $root) 'Dynamic-Islet-Keys' }
 # The owner's Rust; elsewhere the usual one is used.
 if (Test-Path 'E:\Rust\cargo\bin') {
     $env:RUSTUP_HOME = 'E:\Rust\rustup'; $env:CARGO_HOME = 'E:\Rust\cargo'
@@ -32,7 +32,7 @@ function Step([string]$what, [scriptblock]$do) {
     if ($LASTEXITCODE -ne 0) { throw "$what failed" }
 }
 # A test feed must never end up in a release.
-Remove-Item Env:PIXELPERCH_FEED -ErrorAction SilentlyContinue
+Remove-Item Env:DYNAMIC_ISLET_FEED -ErrorAction SilentlyContinue
 Push-Location $root
 try {
     if ($Publish) {
@@ -47,22 +47,22 @@ try {
     Step 'Tests' { cargo test --quiet }
     Step 'Build' { cargo build --release }
     # x64's files have the names they always had: installed copies fetch those.
-    $kinds = @(@{ Name = 'x64'; End = ''; Exe = 'target\release\pixelperch.exe' })
+    $kinds = @(@{ Name = 'x64'; End = ''; Exe = 'target\release\dynamic-islet.exe' })
     if ($Arm64) {
         Step 'Build for ARM64' { cargo build --release --target aarch64-pc-windows-msvc }
-        $kinds += @{ Name = 'arm64'; End = '-arm64'; Exe = 'target\aarch64-pc-windows-msvc\release\pixelperch.exe' }
+        $kinds += @{ Name = 'arm64'; End = '-arm64'; Exe = 'target\aarch64-pc-windows-msvc\release\dynamic-islet.exe' }
     }
 
     $dist = Join-Path $root 'dist'
     New-Item -ItemType Directory -Force $dist | Out-Null
     $files = foreach ($kind in $kinds) {
-        $setup = Join-Path $dist "PixelPerch-Setup$($kind.End).exe"
+        $setup = Join-Path $dist "Dynamic-Islet-Setup$($kind.End).exe"
         $offer = Join-Path $dist "update$($kind.End).json"
         Copy-Item $kind.Exe $setup -Force
         & (Join-Path $PSScriptRoot 'sign-update.ps1') -File $setup -Version $Version -Out $offer -Keys $Keys | Out-Null
         # The portable copy (#31): the app in a folder of its own. Its settings
         # stay in a data folder beside it, and updates replace it where it is.
-        $zip = Join-Path $dist "PixelPerch-portable-$($kind.Name).zip"
+        $zip = Join-Path $dist "Dynamic-Islet-portable-$($kind.Name).zip"
         $box = Join-Path $dist 'portable'
         Remove-Item -Recurse -Force $box -ErrorAction SilentlyContinue
         New-Item -ItemType Directory -Force "$box\PixelPerch" | Out-Null
@@ -72,7 +72,7 @@ try {
         $program = $latin.GetString([IO.File]::ReadAllBytes((Join-Path $root $kind.Exe)))
         $asSetup = 'packageName="PixelPerch.SetupApp"'
         if ([regex]::Matches($program, [regex]::Escape($asSetup)).Count -ne 1) { throw 'The program names its package more or less than once' }
-        [IO.File]::WriteAllBytes("$box\PixelPerch\pixelperch.exe", $latin.GetBytes($program.Replace($asSetup, 'packageName="PixelPerch.Personal"')))
+        [IO.File]::WriteAllBytes("$box\PixelPerch\dynamic-islet.exe", $latin.GetBytes($program.Replace($asSetup, 'packageName="PixelPerch.Personal"')))
         Compress-Archive -Path "$box\PixelPerch" -DestinationPath $zip -Force
         Remove-Item -Recurse -Force $box
         $setup, $zip, $offer

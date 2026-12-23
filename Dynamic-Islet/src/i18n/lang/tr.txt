@@ -370,7 +370,7 @@ On the left, under “Settings for my calendars”, pick a calendar.	Solda, “T
 One moment	Bir saniye
 Only icons on the buttons	Düğmelerde yalnızca simgeler
 Only open apps	Yalnızca açık olanlar
-Only read: PixelPerch never changes your calendar.	Salt okunur: PixelPerch takviminizi asla değiştirmez.
+Only read: Dynamic Islet never changes your calendar.	Salt okunur: Dynamic Islet takviminizi asla değiştirmez.
 Only that screen's	Yalnızca o ekrandakiler
 Opacity	Opaklık
 Open	Aç

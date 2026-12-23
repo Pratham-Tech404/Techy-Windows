@@ -6,8 +6,8 @@ Techy Windows is being developed as an integrated Windows experience. The reposi
 
 ## Applications
 
-- **Files** — a modern Windows file manager, based on the open-source [rustyfiles](https://github.com/gelenmedya/rustyfiles) project.
-- **Dynamic Islet** — an interactive desktop island and optional glass dock for Windows, based on [PixelPerch](https://github.com/Rover1218/PixelPerch).
+- **Files** — a modern Windows file manager.
+- **Dynamic Islet** — an interactive desktop island and optional glass dock for Windows.
 
 ## Branches
 
@@ -39,12 +39,9 @@ For the current rebranded source and build instructions, see the [rebrand branch
 
 The rebrand branch includes a GitHub Actions workflow for Windows x64 builds. CI artifacts are development outputs and should not be treated as signed public releases. Verify builds, runtime behaviour, licensing, application metadata and signing before distributing software.
 
-## Licences and attribution
+## Licences
 
-This repository includes modified upstream open-source projects. Rebranding does not transfer copyright ownership or remove licence obligations. Preserve the upstream copyright notices, licence files and required attributions, and consult the licence in each project before modifying or redistributing it.
-
-- [rustyfiles](https://github.com/gelenmedya/rustyfiles)
-- [PixelPerch](https://github.com/Rover1218/PixelPerch)
+This repository includes modified open-source software. Copyright ownership and licence obligations remain with their respective holders. The relevant application-level `LICENSE` files contain the required copyright notices, licence terms and upstream attribution.
 
 ---
 

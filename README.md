@@ -17,9 +17,9 @@ The default branch contains the earlier source layout:
 ```text
 Techy-Windows/
 ├── Explorer/
-│   └── rustyfiles-main/
+│   └── [file manager source]/
 └── Notch/
-    └── PixelPerch-main/
+    └── [desktop island source]
 ```
 
 ### `rebrand/pratham-tech-identity`

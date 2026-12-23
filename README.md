@@ -2,52 +2,41 @@
 
 **An integrated Windows experience by Pratham Tech.**
 
-Techy Windows brings a set of focused desktop applications together under one product identity.
+Techy Windows brings focused desktop applications together under one product identity.
 
 ## Products
 
 ### Dynamic Islet
+An interactive desktop island and optional glass dock for Windows.
 
-A desktop companion that brings a compact, interactive island and optional dock to Windows.
-
-- Product name: **Dynamic Islet**
-- Former upstream project name: PixelPerch
-- Location: `Notch/PixelPerch-main/`
+Source: `Dynamic-Islet/`
 
 ### Files
-
 A fast, modern file manager for Windows.
 
-- Product name: **Files**
-- Former upstream project name: rustyfiles
-- Location: `Explorer/rustyfiles-main/`
+Source: `Files/`
 
-## Product identity
+## Branding and upstream notices
 
-Techy Windows and its included products are branded and presented by **Pratham Tech**.
+The product-facing names, application metadata, executable targets, installer scripts, and source tree are being migrated to Pratham Tech branding.
 
-The names above are the product-facing names. Internal source identifiers, package identifiers, build scripts, update channels, and installer metadata may still contain upstream project names while the rebrand is being completed. Do not assume a source-level rename is complete until those technical identifiers have been migrated and tested.
+This repository contains modified forks of upstream open-source projects. Original copyright notices, licence files, and required attributions remain in place. Rebranding does not transfer copyright ownership.
 
-## Third-party software and notices
+- Dynamic Islet is based on [PixelPerch](https://github.com/Rover1218/PixelPerch).
+- Files is based on [rustyfiles](https://github.com/gelenmedya/rustyfiles).
 
-This repository incorporates upstream open-source projects. Rebranding does not transfer copyright ownership or remove licence obligations. Original copyright notices, licence texts, attribution, and required notices must be preserved. See the licence files within each product directory for the applicable terms.
-
-Upstream projects:
-- [PixelPerch](https://github.com/Rover1218/PixelPerch)
-- [rustyfiles](https://github.com/gelenmedya/rustyfiles)
+See each product's `LICENSE` file for its applicable licence.
 
 ## Repository layout
 
 ```text
 Techy-Windows/
-├── Explorer/
-│   └── rustyfiles-main/   # Files
-├── Notch/
-│   └── PixelPerch-main/   # Dynamic Islet
+├── Dynamic-Islet/   # Dynamic Islet application source
+├── Files/           # Files application source
 ├── .github/
 └── README.md
 ```
 
-## Status
+## Release readiness
 
-The umbrella Techy Windows identity and product names are established. App-level branding, icons, executable/package identifiers, installer presentation, update metadata, and build integration are separate migration tasks and must be verified before a branded release.
+The source-level product names and several build/package identifiers have been migrated. A branded release still requires a clean build and test on Windows, refreshed Pratham Tech icons/assets, and new package-signing / Microsoft Store identities where the upstream package identity is currently retained. Do not distribute the existing upstream-signed binaries as Pratham Tech releases.

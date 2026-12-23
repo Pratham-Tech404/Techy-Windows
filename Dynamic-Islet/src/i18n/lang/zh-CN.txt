@@ -352,7 +352,7 @@ On the left, under “Settings for my calendars”, pick a calendar.	在左侧�
 One moment	请稍候
 Only icons on the buttons	按钮上仅显示图标
 Only open apps	仅已打开的应用
-Only read: PixelPerch never changes your calendar.	只读：PixelPerch 绝不会更改你的日历。
+Only read: Dynamic Islet never changes your calendar.	只读：Dynamic Islet 绝不会更改你的日历。
 Only that screen's	仅该屏幕上的
 Opacity	不透明度
 Open	打开

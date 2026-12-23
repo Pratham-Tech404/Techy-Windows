@@ -53,17 +53,14 @@ impl PanelId {
     pub fn from_config_name(s: &str) -> Option<PanelId> {
         match s.to_ascii_lowercase().as_str() {
             "music" => Some(PanelId::Music),
-            "ai" => Some(PanelId::Ai),
             "calendar" => Some(PanelId::Calendar),
             "todo" => Some(PanelId::Todo),
             "notes" => Some(PanelId::Notes),
             "widgets" => Some(PanelId::Widgets),
-            "wallpapers" => Some(PanelId::Wallpapers),
             "search" => Some(PanelId::Search),
             "tools" => Some(PanelId::Tools),
             "shelf" => Some(PanelId::Shelf),
             "taskmgr" => Some(PanelId::TaskMgr),
-            "screentime" => Some(PanelId::ScreenTime),
             "clipboard" => Some(PanelId::Clipboard),
             "notifications" => Some(PanelId::Notifications),
             "controls" => Some(PanelId::Controls),

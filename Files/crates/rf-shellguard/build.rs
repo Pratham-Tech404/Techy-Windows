@@ -13,7 +13,7 @@ fn version_resource(description: &str, file: &str) {
     let n: Vec<u32> = ver.split(['.', '-', '+']).take(3).map(|p| p.parse().unwrap_or(0)).collect();
     let commas = format!("{},{},{},0", n.first().unwrap_or(&0), n.get(1).unwrap_or(&0), n.get(2).unwrap_or(&0));
     // the app's icon too: every exe of ours shows Files' logo (Task Manager, Properties, a UAC prompt), not Windows' blank one
-    let icon = std::path::Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("../rf-app/assets/rustyfiles.ico");
+    let icon = std::path::Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("../rf-app/assets/directlook.ico");
     println!("cargo:rerun-if-changed={}", icon.display());
     let icon = icon.display().to_string().replace('\\', "/");
     let rc = format!(

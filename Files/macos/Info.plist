@@ -98,8 +98,6 @@
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>Files</string>
-	<key>CFBundleIconFile</key>
-	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>tech.pratham.files</string>
 	<key>CFBundleInfoDictionaryVersion</key>

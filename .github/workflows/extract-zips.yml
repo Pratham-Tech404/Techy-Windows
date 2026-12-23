@@ -1,0 +1,107 @@
+name: Extract uploaded ZIP archives
+
+on:
+  push:
+    paths:
+      - "*.zip"
+      - ".github/workflows/extract-zips.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extract-zips-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP archives safely
+        shell: bash
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, BadZipFile
+          import shutil
+          import stat
+
+          root = Path.cwd().resolve()
+          output_root = root / "extracted"
+          output_root.mkdir(exist_ok=True)
+
+          archives = sorted(
+              p for p in root.glob("*.zip")
+              if p.is_file() and p.resolve().parent == root
+          )
+
+          if not archives:
+              print("No ZIP archives found in the repository root.")
+              raise SystemExit(0)
+
+          max_total_uncompressed = 2 * 1024 * 1024 * 1024
+          max_files = 20000
+          total_size = 0
+          total_files = 0
+
+          for archive in archives:
+              destination = (output_root / archive.stem).resolve()
+              if output_root.resolve() not in destination.parents:
+                  raise SystemExit(f"Unsafe output directory for {archive.name}")
+
+              destination.mkdir(parents=True, exist_ok=True)
+              print(f"Extracting {archive.name} -> {destination.relative_to(root)}")
+
+              try:
+                  with ZipFile(archive) as zf:
+                      entries = zf.infolist()
+                      total_files += sum(not item.is_dir() for item in entries)
+                      total_size += sum(item.file_size for item in entries)
+
+                      if total_files > max_files:
+                          raise SystemExit("Archive set exceeds the 20,000-file limit.")
+                      if total_size > max_total_uncompressed:
+                          raise SystemExit("Archive set exceeds the 2 GiB expanded-size limit.")
+
+                      for item in entries:
+                          mode = (item.external_attr >> 16) & 0xFFFF
+                          file_type = stat.S_IFMT(mode)
+                          if file_type not in (0, stat.S_IFREG, stat.S_IFDIR):
+                              raise SystemExit(f"Unsupported special file: {item.filename}")
+
+                          target = (destination / item.filename).resolve()
+                          if target != destination and destination not in target.parents:
+                              raise SystemExit(f"Unsafe path in {archive.name}: {item.filename}")
+
+                          if item.is_dir():
+                              target.mkdir(parents=True, exist_ok=True)
+                              continue
+
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          with zf.open(item) as source, target.open("wb") as sink:
+                              shutil.copyfileobj(source, sink)
+
+              except BadZipFile:
+                  raise SystemExit(f"Invalid ZIP archive: {archive.name}")
+
+          print(f"Successfully extracted {len(archives)} archive(s).")
+          PY
+
+      - name: Commit extracted files
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add extracted/
+
+          if git diff --cached --quiet; then
+            echo "No extracted-file changes to commit."
+          else
+            git commit -m "chore: extract uploaded ZIP archives"
+            git push
+          fi

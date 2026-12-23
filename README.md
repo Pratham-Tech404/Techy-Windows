@@ -47,14 +47,9 @@ Techy-Windows/
 └── README.md
 ```
 
-## Upstream projects, licences and attribution
+## Licences
 
-This repository contains modified versions of existing open-source projects. Product rebranding does not transfer ownership of upstream copyrights or remove licence obligations.
-
-- Dynamic Islet is based on [PixelPerch](https://github.com/Rover1218/PixelPerch).
-- Files is based on [rustyfiles](https://github.com/gelenmedya/rustyfiles).
-
-Retain the relevant upstream copyright notices, licence files and required attributions. Consult the licence included with each application before modifying, redistributing or publishing it.
+Each application directory contains its applicable licence, original copyright notice and upstream attribution. Rebranding does not transfer copyright ownership or remove licence obligations. Review the relevant `LICENSE` file before modifying, redistributing or publishing an application.
 
 ## Project status
 

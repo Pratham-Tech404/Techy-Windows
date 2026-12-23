@@ -1,0 +1,69 @@
+name: Techy Windows compile
+
+on:
+  push:
+    branches:
+      - rebrand/pratham-tech-identity
+    paths:
+      - "Dynamic-Islet/**"
+      - "Files/**"
+      - ".github/workflows/compile.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-dynamic-islet:
+    name: Compile Dynamic Islet (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Restore Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            Dynamic-Islet -> target
+      - name: Compile Dynamic Islet
+        working-directory: Dynamic-Islet
+        run: cargo build --release --locked
+      - name: Upload Dynamic Islet executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynamic-islet-windows-x64
+          path: Dynamic-Islet/target/release/dynamic-islet.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  compile-files:
+    name: Compile Files (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Restore Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            Files -> target
+      - name: Compile Files and helper components
+        working-directory: Files
+        run: cargo build --release --locked -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
+      - name: Upload Files executables and support binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: files-windows-x64
+          path: |
+            Files/target/release/files.exe
+            Files/target/release/directlook.exe
+            Files/target/release/files-shellguard.exe
+            Files/target/release/files-elevated.exe
+            Files/target/release/files-launcher.exe
+            Files/target/release/rustyfiles_dialog.dll
+          if-no-files-found: error
+          retention-days: 14

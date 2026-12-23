@@ -1,6 +1,6 @@
 # Packs the Microsoft Store edition (MSIX) from a folder of release files (notes/design/2026-12-08-store-edition.md).
 #
-#   scripts\msix-pack.ps1 -Files publish -Version 1.1.6 -Arch x64 -Out rustyfiles-x64.msix -Open target\release\rustyfiles-open.exe
+#   scripts\msix-pack.ps1 -Files publish -Version 1.1.6 -Arch x64 -Out rustyfiles-x64.msix -Open target\release\files-open.exe
 #
 # -Open is the Store edition's launcher (cargo build --release -p rf-launcher --bin rustyfiles-open): the app copies it out of the
 # package and gives Windows its path, so an uninstall that runs none of our code still gets undone
@@ -29,14 +29,14 @@ $nums = @($Version.Split('-')[0].Split('.') | ForEach-Object { [int]$_ })
 while ($nums.Count -lt 3) { $nums += 0 }
 $v4 = "$($nums[0]).$($nums[1]).$($nums[2]).0"
 
-if (-not $Stage) { $Stage = Join-Path ([IO.Path]::GetTempPath()) "rustyfiles-msix-$Arch" }
+if (-not $Stage) { $Stage = Join-Path ([IO.Path]::GetTempPath()) "Files-msix-$Arch" }
 if (Test-Path $Stage) { Remove-Item $Stage -Recurse -Force }
 New-Item -ItemType Directory $Stage | Out-Null
 
 # the program files, without what belongs to the Velopack edition only (its launcher)
-Get-ChildItem $Files -File | Where-Object { $_.Name -ne 'rustyfiles-launcher.exe' } | Copy-Item -Destination $Stage
+Get-ChildItem $Files -File | Where-Object { $_.Name -ne 'files-launcher.exe' } | Copy-Item -Destination $Stage
 if (-not (Test-Path $Open -PathType Leaf)) { throw "msix-pack: the launcher $Open is missing" }
-Copy-Item $Open -Destination (Join-Path $Stage 'rustyfiles-open.exe')
+Copy-Item $Open -Destination (Join-Path $Stage 'files-open.exe')
 Copy-Item (Join-Path $root 'packaging/msix/Assets') -Destination (Join-Path $Stage 'Assets') -Recurse
 
 $m = Get-Content (Join-Path $root 'packaging/msix/AppxManifest.xml') -Raw

@@ -11,13 +11,13 @@ let repoRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent().delet
 let rustLib = ProcessInfo.processInfo.environment["RF_RUST_LIB"] ?? "\(repoRoot)/target/mac/release/librf_mac.a"
 
 let package = Package(
-    name: "RustyFiles",
+    name: "Files",
     platforms: [.macOS("26.0")],
     targets: [
         // The C header UniFFI generates for the Rust core (copied in by build.sh).
         .target(name: "rf_macFFI", path: "Sources/rf_macFFI"),
         .executableTarget(
-            name: "RustyFiles",
+            name: "Files",
             dependencies: ["rf_macFFI"],
             path: "Sources/RustyFiles",
             linkerSettings: [

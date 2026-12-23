@@ -20,11 +20,11 @@ use crate::store::STORE;
 use crate::window::tray::TrayCommand;
 use offer::{Found, Offer};
 
-pub const PAGE: &str = "https://github.com/Pratham-Tech404/Techy-Windows/tree/main/Notch/PixelPerch-main";
+pub const PAGE: &str = "https://github.com/Pratham-Tech404/Techy-Windows/tree/rebrand/pratham-tech-identity/Dynamic-Islet";
 /// Techy Windows product information.
-pub const CHANNEL: &str = "https://www.youtube.com/@Rover_Op";
+pub const CHANNEL: &str = "https://github.com/Pratham-Tech404/Techy-Windows";
 /// Where people can support the project with a coffee or a monthly amount.
-pub const SPONSOR: &str = "https://github.com/sponsors/Rover1218";
+pub const SPONSOR: &str = "https://github.com/Pratham-Tech404";
 /// Where the newest release keeps its files. Set while building to try
 /// updates without GitHub.
 const FEED: &str = match option_env!("DYNAMIC_ISLET_FEED") {

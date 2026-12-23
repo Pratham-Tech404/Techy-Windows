@@ -49,7 +49,7 @@ use crate::update::Status;
 use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
 use crate::ui::touch;
 
-const CLASS: PCWSTR = w!("PixelPerchSettings");
+const CLASS: PCWSTR = w!("DynamicIsletSettings");
 const START_W: f32 = 940.0;
 const START_H: f32 = 660.0;
 const MIN_W: f32 = 780.0;
@@ -229,7 +229,7 @@ fn create(dev: &RenderDevice) -> Result<()> {
         let hwnd = CreateWindowExW(
             WS_EX_NOREDIRECTIONBITMAP,
             CLASS,
-            &HSTRING::from(tr("PixelPerch Settings")),
+            &HSTRING::from(tr("Dynamic Islet Settings")),
             WS_OVERLAPPEDWINDOW,
             CW_USEDEFAULT,
             CW_USEDEFAULT,
@@ -1085,10 +1085,8 @@ impl View {
 /// A tiny island as the logo, the app's name and "Settings".
 /// Where the Support link sits: at the sidebar's foot, when that is
 /// clear of the pages above it; otherwise only the About card has it.
-fn support_spot(h: f32, pages: usize) -> Option<RectF> {
-    let y = h - SUPPORT_FOOT - NAV_H;
-    let below_pages = NAV_TOP + pages as f32 * NAV_STEP;
-    (y >= below_pages).then_some(RectF { x: NAV_X, y, w: SIDEBAR_W - 2.0 * NAV_X, h: NAV_H })
+fn support_spot(_h: f32, _pages: usize) -> Option<RectF> {
+    None
 }
 
 /// A sidebar line, as Windows' navigation draws it: lit under the pointer;
@@ -1118,7 +1116,7 @@ fn draw_brand(p: &mut Painter) {
     p.round_rect(RectF { x: 20.0, y: 32.0, w: 26.0, h: 10.0 }, 5.0, Rgba(0, 0, 0, 0xFF));
     p.circle(41.0, 37.0, 2.0, accent);
     let title = TextStyle { size: 14.0, weight: 600, color: ink(), ..TextStyle::default() };
-    p.text("PixelPerch", RectF { x: 56.0, y: 22.0, w: 160.0, h: 20.0 }, &title);
+    p.text("Dynamic Islet", RectF { x: 20.0, y: 22.0, w: 196.0, h: 20.0 }, &title);
     let sub = TextStyle { size: 12.0, color: faint(0xA8), ..TextStyle::default() };
     p.text(tr("Settings"), RectF { x: 56.0, y: 41.0, w: 160.0, h: 16.0 }, &sub);
 }
@@ -1310,7 +1308,7 @@ const BUTTON_ROW: f32 = 40.0;
 /// The buttons under the version.
 fn update_buttons(status: &Status) -> [(&'static str, Hit); 4] {
     let (_, label, hit) = update_words(status);
-    [(label, hit), (tr("Project page"), Hit::Project), ("YouTube", Hit::Channel), (tr("Support PixelPerch"), Hit::Support)]
+    [(label, hit), (tr("Project page"), Hit::Project), ("YouTube", Hit::Channel)]
 }
 
 /// Which line each button goes on in a card `w` wide. The widths are

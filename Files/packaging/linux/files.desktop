@@ -1,10 +1,9 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=rustyfiles
+Name=Files
 Comment=File manager that never waits on the disk
-Exec=/usr/bin/rustyfiles
-Icon=rustyfiles
+Exec=/usr/bin/files
 Terminal=false
 Categories=GNOME;GTK;Utility;FileManager;
 Keywords=file;manager;explorer;files;

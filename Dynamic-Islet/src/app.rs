@@ -2038,8 +2038,8 @@ impl App {
             TrayCommand::Restart => self.restart(),
             TrayCommand::Quit => self.quit(),
             TrayCommand::Update => self.install_update(),
-            TrayCommand::ShowWindowsTaskbar | TrayCommand::UsePixelPerchTaskbar => {
-                let enabled = cmd == TrayCommand::UsePixelPerchTaskbar;
+            TrayCommand::ShowWindowsTaskbar | TrayCommand::UseDynamicIsletTaskbar => {
+                let enabled = cmd == TrayCommand::UseDynamicIsletTaskbar;
                 let value = if enabled { "true" } else { "false" };
                 let saved = if self.cfg.current.taskbar.preview {
                     crate::settings::edit::save_keys("taskbar", &[("preview", "false"), ("enabled", value)])

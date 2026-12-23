@@ -45,7 +45,7 @@ install -m 0644 %{SOURCE5} %{buildroot}%{_datadir}/doc/files/copyright
 %files
 %{_bindir}/files
 %{_datadir}/applications/files.desktop
-%{_datadir}/doc/rustyfiles/copyright
+%{_datadir}/doc/files/copyright
 
 %changelog
 * Tue Dec 15 2026 Moses Olabhele Esangbedo <mesangbedo@gmail.com> - 1.3.0~beta.1-1

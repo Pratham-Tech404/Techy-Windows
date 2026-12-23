@@ -574,7 +574,7 @@ impl QuickButton {
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum StartLogo {
-    /// In the accent colour, like the rest of PixelPerch.
+    /// In the accent colour, like the rest of Dynamic Islet.
     #[default]
     Accent,
     /// Windows' own blue.

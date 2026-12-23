@@ -217,7 +217,7 @@ fn restored_bounds(cx: &App) -> Option<(WindowBounds, Option<DisplayId>)> {
 
 /// A window of `want` size in the middle of the main display's free area, made smaller when the display is smaller.
 ///
-/// WHY (issue 176: "the RustyFiles window can only be resized from the top"): the first window was 1280 x 800 whatever the screen,
+/// WHY (issue 176: "the Files window can only be resized from the top"): the first window was 1280 x 800 whatever the screen,
 /// so on a 1366 x 768 screen (or a larger one at a larger scale) its edges lay beyond the screen and under the taskbar, where they
 /// cannot be grabbed.
 fn on_primary(want: Size<Pixels>, cx: &App) -> Bounds<Pixels> {
@@ -320,9 +320,9 @@ pub(crate) fn install_panic_log() {
     }));
 }
 
-/// Whether rustyfiles is registered as the default file manager (HKCU).
+/// Whether Files is registered as the default file manager (HKCU).
 pub static DEFAULT_FM: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-/// rustyfiles answers other apps' Open/Save dialogs (registry state, read off the UI thread).
+/// Files handles other apps' Open/Save dialogs (registry state, read off the UI thread).
 pub static FILE_DIALOGS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// What [`dialog_registration`] does with the Open/Save dialog registration.
@@ -389,7 +389,7 @@ pub(crate) fn dialog_registration(mode: DialogReg) -> anyhow::Result<bool> {
             reg::enable(dll, reg::CLASSES)?;
             true
         }
-        (DialogReg::Enable, None) => anyhow::bail!("{} could not be copied from next to rustyfiles.exe", reg::DLL_NAME),
+        (DialogReg::Enable, None) => anyhow::bail!("{} could not be copied from next to files.exe", reg::DLL_NAME),
         (DialogReg::Follow, Some(dll)) => reg::point_to(dll, reg::CLASSES),
         (DialogReg::Follow, None) => false,
     };
@@ -455,7 +455,7 @@ mod dialog_copy_tests {
 fn store_leaves_something() -> bool {
     let helper = std::env::var_os("ProgramW6432")
         .or_else(|| std::env::var_os("ProgramFiles"))
-        .is_some_and(|pf| std::path::Path::new(&pf).join(r"rustyfiles-helper\rustyfiles-elevated.exe").exists());
+        .is_some_and(|pf| std::path::Path::new(&pf).join(r"rustyfiles-helper\files-elevated.exe").exists());
     let autohide = crate::settings::path().and_then(|p| p.parent().map(|d| d.join(rf_win::taskbar_autohide::NOTE_FILE))).is_some_and(|n| n.exists());
     rf_win::default_fm::is_enabled(rf_win::default_fm::CLASSES)
         || rf_win::dialog_reg::any_ours(rf_win::dialog_reg::CLASSES)
@@ -550,7 +550,7 @@ mod grant_tests {
     }
 }
 
-/// Opens a rustyfiles window. `start = None` restores the session (first window) or opens Home.
+/// Opens a Files window. `start = None` restores the session (first window) or opens Home.
 pub fn open_main_window(
     start: Option<Location>,
     ipc: Option<futures::channel::mpsc::UnboundedReceiver<String>>,
@@ -803,7 +803,7 @@ pub(crate) fn log_drive_holders(letter: char) {
 /// The variable a restarted rustyfiles is started with: the process id of the one that is ending (see [`restart`]).
 const AFTER_EXIT_ENV: &str = "RUSTYFILES_AFTER_EXIT";
 
-/// Restarts rustyfiles: DirectLook and the dock are asked to stop, a new rustyfiles is started that waits for this one to end, and
+/// Restarts rustyfiles: DirectLook and the dock are asked to stop, a new Files instance is started that waits for this one to end, and
 /// this one quits the usual way (settings and session written). The new one opens its last session and brings the dock and
 /// DirectLook back as the settings say. WHY (after a morning where the dock came up empty): there was no way to start everything afresh short of ending the processes by
 /// hand. Ctrl+Alt+Shift+R and the command palette.
@@ -816,7 +816,7 @@ pub(crate) fn restart(cx: &mut App) {
         // (no folder: the new process opens the last session; its working directory is never the installation folder)
         let dir = std::env::temp_dir();
         if let Err(e) = std::process::Command::new(&me).env(AFTER_EXIT_ENV, &pid).current_dir(dir).spawn() {
-            log::warn!("restart: the new rustyfiles did not start: {e}");
+            log::warn!("restart: the new Files instance did not start: {e}");
         }
     });
     // (give the stops their moment, then quit; the new process waits for this one to be gone)
@@ -1458,13 +1458,13 @@ pub fn main() {
         }
     }
     // Cache the registry state for the settings page (read once, off the hot path).
-    // A picker started for another app's Open/Save (--pick) only reads: whichever rustyfiles.exe
+    // A picker started for another app's Open/Save (--pick) only reads: whichever files.exe
     // the dialog DLL started (a test build too) must not re-point the user's registrations.
     // The dock is a side process that only reads: it neither re-points the registrations nor cleans the main app's temp copies.
     // (nor from the switcher preview, a try-out of one window: it re-points nothing in the registry, config directory or not)
     // (nor from a portable copy while the installed one is there: those registrations are the installed copy's, discussion 1208)
     let portable_beside_installed = rf_win::portable::data_dir().is_some()
-        && std::env::var_os("LOCALAPPDATA").is_some_and(|d| std::path::Path::new(&d).join(r"rustyfiles\current\rustyfiles.exe").is_file());
+        && std::env::var_os("LOCALAPPDATA").is_some_and(|d| std::path::Path::new(&d).join(r"rustyfiles\current\files.exe").is_file());
     let registers = pick.is_none() && !dock && !switcher_preview && std::env::var_os("RUSTYFILES_CONFIG_DIR").is_none() && !portable_beside_installed;
     let _ = std::thread::Builder::new().name("rf-start-checks".into()).spawn(move || {
         // copies opened/copied out of archives days ago, and drops from archivers a transfer never finished with
@@ -1508,7 +1508,7 @@ pub fn main() {
         }
     });
 
-    // more folders on the command line (`rustyfiles.exe "C:\My Pictures" "D:\My Videos"`): each one a tab of the same window, after the
+    // more folders on the command line (`files.exe "C:\My Pictures" "D:\My Videos"`): each one a tab of the same window, after the
     // first (issue 125). Only plain folders that are there (one that is gone is passed over without a word), after a first argument that
     // was one too.
     let more_folders: Vec<String> = if matches!(start, Some(Location::Path(_))) && select.is_none() {
@@ -1594,7 +1594,7 @@ pub fn main() {
         // "Browse local files", issue 2591), open a one-shot window that leaves no background services behind; otherwise show the
         // existing notice and end.
         let leave_to_elevated = || {
-            log::warn!("main: rustyfiles already runs as administrator and cannot be reached from this process; this one ends");
+            log::warn!("main: Files already runs as administrator and cannot be reached from this process; this one ends");
             if !background_start && !no_window {
                 crate::i18n::set(settings::Settings::load().language);
                 rf_win::single_instance::notice(
@@ -1606,7 +1606,7 @@ pub fn main() {
         let open_one_shot = elevated_handoff_opens_one_shot(&message, background_start, no_window);
         if rf_win::single_instance::runs_elevated_elsewhere(&rf_win::single_instance::instance_name()) {
             if open_one_shot {
-                log::info!("main: rustyfiles already runs as administrator; opening a one-shot window beside it for this launch");
+                log::info!("main: Files already runs as administrator; opening a one-shot window beside it for this launch");
                 elevated_one_shot = true;
                 None
             } else {
@@ -1630,7 +1630,7 @@ pub fn main() {
                 // processes (only here, so a launch that hands over pays nothing for it; issue 1732)
                 rf_win::single_instance::Role::Primary(_) if rf_win::single_instance::elevated_copy_runs() => {
                     if open_one_shot {
-                        log::info!("main: rustyfiles already runs as administrator; opening a one-shot window beside it for this launch");
+                        log::info!("main: Files already runs as administrator; opening a one-shot window beside it for this launch");
                         elevated_one_shot = true;
                         None
                     } else {

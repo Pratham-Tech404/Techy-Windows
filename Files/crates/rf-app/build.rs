@@ -82,7 +82,7 @@ fn main() {
     build_info();
     delay_load();
     debug_stack();
-    println!("cargo:rerun-if-changed=rustyfiles.rc");
+    println!("cargo:rerun-if-changed=files.rc");
     println!("cargo:rerun-if-changed=directlook.rc");
     println!("cargo:rerun-if-changed=assets/directlook.ico");
     // each exe gets its own name (Windows shows FileDescription in Open with / Task Manager)
@@ -99,7 +99,7 @@ fn main() {
         let _ = std::fs::create_dir_all(&out_assets);
         let _ = std::fs::copy(dir.join("assets/directlook.ico"), out_assets.join("directlook.ico"));
         // (DirectLook has no program of its own any more: it runs in files.exe; directlook.exe is rf-launcher's small stub)
-        for (rc, bin) in [("rustyfiles.rc", "files")] {
+        for (rc, bin) in [("files.rc", "files")] {
             let text = std::fs::read_to_string(dir.join(rc)).expect("read .rc")
                 .replace("0,1,0,0", &commas)
                 .replace("\"0.1.0\"", &format!("\"{ver}\""));

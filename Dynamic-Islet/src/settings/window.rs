@@ -1434,7 +1434,7 @@ mod tests {
         assert!(why_unsaved(&SaveError::Disk("denied".into())).contains("folder"));
         assert!(why_unsaved(&SaveError::Refused("bad".into())).contains("config.toml"));
         let mut v = view("General", Pointer::default());
-        v.unsaved = Some("Not saved. Dynamic Islet can't write to its folder: C:\\Program Files\\PixelPerch\\data".into());
+        v.unsaved = Some("Not saved. Dynamic Islet can't write to its folder: C:\\Program Files\\Dynamic Islet\\data".into());
         crate::ui::painter::shot::take("settings-unsaved", 900, 300, |p| v.draw(p, true, &mut Vec::new()));
     }
 

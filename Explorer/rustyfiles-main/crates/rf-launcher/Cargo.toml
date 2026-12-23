@@ -7,13 +7,13 @@ license.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "rustyfiles-launcher"
+name = "files-launcher"
 path = "src/main.rs"
 
 # The Microsoft Store edition's stand-in outside the package (src/open.rs): what Windows is given to start, so that an uninstall
 # that runs none of our code still gets undone the next time Windows starts it.
 [[bin]]
-name = "rustyfiles-open"
+name = "files-open"
 path = "src/open.rs"
 
 # DirectLook runs inside rustyfiles.exe (`--directlook`); this small file keeps directlook.exe's name, icon and Run entry (src/directlook.rs).

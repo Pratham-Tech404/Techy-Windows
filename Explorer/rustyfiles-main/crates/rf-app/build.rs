@@ -51,7 +51,7 @@ fn build_info() {
 /// so they are left as they are.
 fn debug_stack() {
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") && std::env::var("OPT_LEVEL").as_deref() == Ok("0") {
-        println!("cargo:rustc-link-arg-bin=rustyfiles=/STACK:8388608");
+        println!("cargo:rustc-link-arg-bin=files=/STACK:8388608");
     }
 }
 
@@ -72,9 +72,9 @@ fn delay_load() {
         "dwmapi", "dcomp", "dxgi", "d3d11", "dwrite", "pdh", "iphlpapi", "dxva2", "psapi", "wlanapi", "mpr", "powrprof", "d3dcompiler_47", "propsys",
         "oleacc", "mfplat", "setupapi", "cfgmgr32", "mf", "mfreadwrite", "wininet", "crypt32", "wintrust", "winhttp", "rstrtmgr", "secur32",
     ];
-    println!("cargo:rustc-link-arg-bin=rustyfiles=delayimp.lib");
+    println!("cargo:rustc-link-arg-bin=files=delayimp.lib");
     for dll in LIBRARIES {
-        println!("cargo:rustc-link-arg-bin=rustyfiles=/DELAYLOAD:{dll}.dll");
+        println!("cargo:rustc-link-arg-bin=files=/DELAYLOAD:{dll}.dll");
     }
 }
 

@@ -2,9 +2,9 @@ import AppKit
 import UniformTypeIdentifiers
 
 /// Settings › Appearance › App icon (Windows' app_icon.rs): a picture of one's own for
-/// rustyfiles in the Dock. The app's bundle is left as it is (changing it would break its
+/// Files in the Dock. The app's bundle is left as it is (changing it would break its
 /// signature and be undone by the next update): the picture is copied to Application Support
-/// and put on the Dock each time rustyfiles starts.
+/// and put on the Dock each time Files starts.
 @MainActor
 enum AppIcon {
     private static var file: URL {
@@ -23,7 +23,7 @@ enum AppIcon {
     static func pick() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.image, .icns]
-        panel.message = String(localized: "Choose a picture for rustyfiles' icon in the Dock.")
+        panel.message = String(localized: "Choose a picture for Files' icon in the Dock.")
         guard panel.runModal() == .OK, let u = panel.url, NSImage(contentsOf: u) != nil else { return }
         try? FileManager.default.removeItem(at: file)
         guard (try? FileManager.default.copyItem(at: u, to: file)) != nil else { return NSSound.beep() }

@@ -1,8 +1,8 @@
 [package]
-name = "pixelperch"
+name = "dynamic-islet"
 version = "1.4.0"
 authors = ["Rover1218"]
-description = "A light Dynamic-Island-style notch and dock for Windows 11"
+description = "Dynamic Islet, a desktop island and glass dock for Windows"
 license = "MIT"
 repository = "https://github.com/Rover1218/PixelPerch"
 edition = "2024"

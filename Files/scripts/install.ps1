@@ -1,9 +1,9 @@
-﻿# Installs rustyfiles (and DirectLook, its Quick Look companion) for the current user (no admin rights needed):
+﻿# Installs Files (and DirectLook, its Quick Look companion) for the current user (no admin rights needed):
 #   - from a release zip: uses files.exe and directlook.exe next to this script
 #   - from the source tree: builds the release binaries first (unless -NoBuild)
 #   - copies both to %LOCALAPPDATA%\Programs\rustyfiles
 #   - creates a Start Menu shortcut (and a desktop shortcut with -Desktop)
-#   - -Default: also makes it the default file manager (folders and Win+E and the Recycle Bin and This PC open in rustyfiles;
+#   - -Default: also makes it the default file manager (folders and Win+E and the Recycle Bin and This PC open in Files;
 #     same HKCU keys as Settings > Advanced, undone there or by -Uninstall)
 # Uninstall: install.ps1 -Uninstall
 param(
@@ -145,7 +145,7 @@ if ($Default) {
     Set-Verb "$recycleBin\command" "`"$app`" `"shell:RecycleBinFolder`""
     Set-Verb "$thisPc\command" "`"$app`" `"shell:MyComputerFolder`""
     # Windows' own archive handlers stay Explorer's (pointing them here merged "File Explorer"
-    # and rustyfiles into one "Open with" entry); archives: Settings → Default apps → rustyfiles
+    # and rustyfiles into one "Open with" entry); archives: Settings → Default apps → Files
     foreach ($k in $archiveKeys) {
         if ((Get-ItemProperty "$k\command" -ErrorAction SilentlyContinue).'(default)' -like "*rustyfiles*") {
             Remove-Item $k -Recurse -Force -ErrorAction SilentlyContinue
@@ -154,7 +154,7 @@ if ($Default) {
     Write-Host "Folders and Win+E and the Recycle Bin and This PC now open in Files. To undo use Settings > Advanced."
 }
 # DirectLook was stopped for the copy: start it again (Space on the desktop and in Explorer
-# needs it running; otherwise it only comes back at the next sign-in or rustyfiles launch)
+# needs it running; otherwise it only comes back at the next sign-in or Files launch)
 $autostart = (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -ErrorAction SilentlyContinue).DirectLook
 if ($autostart -or ($running | Where-Object { $_.ProcessName -eq "directlook" })) {
     Start-Process -FilePath (Join-Path $dest "directlook.exe") -ArgumentList "--background"

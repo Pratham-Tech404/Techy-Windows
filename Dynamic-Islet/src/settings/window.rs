@@ -113,6 +113,7 @@ enum Hit {
     ChooseBackup,
     Restore,
     ForgetBackup,
+    Support,
     Cal(CalHit),
     Apps(AppsHit),
 }
@@ -641,6 +642,7 @@ impl Win {
                 }
             }
             Hit::ForgetBackup => backup::forget(),
+            Hit::Support => shell_open("https://github.com/Pratham-Tech404"),
             Hit::Slider(i, track) => {
                 unsafe {
                     SetCapture(self.hwnd);

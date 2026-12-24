@@ -502,8 +502,6 @@ The link didn't answer: check the internet connection, or copy it again.	リン�
 The notch already shows the time when nothing is playing	何も再生していないときは、ノッチに時刻が表示されます
 The picture service didn't answer	画像サービスから応答がありません
 The shelf is full	シェルフがいっぱいです
-The update couldn't be put in place. Nothing has changed.	更新を適用できませんでした。何も変更されていません。
-The update is being fetched again	更新を再取得しています
 The weather service didn't answer	天気サービスから応答がありません
 The window couldn't be opened.	ウィンドウを開けませんでした。
 Theme	テーマ
@@ -513,7 +511,6 @@ Themes without an accent of their own use it, and follow when it changes	独自�
 Then go to another folder or app and drag them out again	その後、別のフォルダーやアプリにドラッグして取り出します
 There is no room for the pictures	画像を保存する空き容量がありません
 There is no room to work in	一時フォルダーを作成できませんでした
-There is no update	更新はありません
 There is no wallpaper of your own to go back to	戻せる元の壁紙がありません
 These never pop up	これらのアプリの通知はアイランドにポップアップしません
 Thin line	細い線
@@ -556,8 +553,6 @@ Until {}	{} まで
 Untitled window	無題のウィンドウ
 Up to 8 calendars can be followed.	フォローできるカレンダーは最大 8 個です。
 Update	更新
-Update ready	更新の準備ができました
-Updated	更新しました
 Use PixelPerch's taskbar	PixelPerch のタスクバーを使う
 VPN	VPN
 Version {}	バージョン {}
@@ -650,7 +645,6 @@ under 1 min	1 分未満
 {} videos	{} 本の動画
 {} — {} windows	{} — {} 個のウィンドウ
 {}, feels like {}	{}、体感 {}
-{}: open the island and click Update	{}：アイランドを開いて [更新] をクリック
 {}d	{}日
 {}h	{}時間
 {}m	{}分

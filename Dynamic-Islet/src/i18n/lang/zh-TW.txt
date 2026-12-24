@@ -209,7 +209,6 @@ In Explorer and on the desktop; arrow keys go on, Space or Esc closes	在檔案�
 In {} days	{} 天後
 Install	安裝
 Install and restart	安裝並重新啟動
-Install update	安裝更新
 Installed apps	已安裝的應用程式
 Installing. Windows asks for your permission for notifications…	正在安裝。Windows 會向你要求通知的權限…
 Installing…	正在安裝…

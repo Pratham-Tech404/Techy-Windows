@@ -508,8 +508,6 @@ The link didn't answer: check the internet connection, or copy it again.	Liên k
 The notch already shows the time when nothing is playing	Notch đã hiện giờ khi không phát gì
 The picture service didn't answer	Dịch vụ ảnh không phản hồi
 The shelf is full	Ngăn tệp đã đầy
-The update couldn't be put in place. Nothing has changed.	Không thể áp dụng bản cập nhật. Không có gì thay đổi.
-The update is being fetched again	Bản cập nhật đang được tải lại
 The weather service didn't answer	Dịch vụ thời tiết không phản hồi
 The window couldn't be opened.	Không thể mở cửa sổ.
 Theme	Chủ đề
@@ -518,7 +516,6 @@ Themes	Chủ đề
 Then go to another folder or app and drag them out again	Sau đó chuyển sang thư mục hoặc ứng dụng khác và kéo chúng ra lại
 There is no room for the pictures	Không đủ chỗ cho các ảnh
 There is no room to work in	Không thể tạo thư mục tạm
-There is no update	Không có bản cập nhật
 There is no wallpaper of your own to go back to	Không có hình nền riêng của bạn để quay lại
 These never pop up	Những mục này không bao giờ hiện lên
 Thin line	Đường mỏng
@@ -562,8 +559,6 @@ Until {}	Đến {}
 Untitled window	Cửa sổ không có tiêu đề
 Up to 8 calendars can be followed.	Có thể theo dõi tối đa 8 lịch.
 Update	Cập nhật
-Update ready	Bản cập nhật đã sẵn sàng
-Updated	Đã cập nhật
 Use PixelPerch's taskbar	Dùng thanh tác vụ của PixelPerch
 VPN	VPN
 Version {}	Phiên bản {}
@@ -660,7 +655,6 @@ under 1 min	dưới 1 phút
 {} videos	{} video
 {} — {} windows	{} — {} cửa sổ
 {}, feels like {}	{}, cảm giác như {}
-{}: open the island and click Update	{}: mở island và nhấp Cập nhật
 {}d	{}ng
 {}h	{}g
 {}m	{}p

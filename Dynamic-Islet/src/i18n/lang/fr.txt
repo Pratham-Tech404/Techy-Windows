@@ -209,7 +209,6 @@ In Explorer and on the desktop; arrow keys go on, Space or Esc closes	Dans l'Exp
 In {} days	Dans {} jours
 Install	Installer
 Install and restart	Installer et redémarrer
-Install update	Installer la mise à jour
 Installed apps	Applications installées
 Installing. Windows asks for your permission for notifications…	Installation. Windows vous demande l'autorisation pour les notifications…
 Installing…	Installation…

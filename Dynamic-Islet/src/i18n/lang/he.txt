@@ -223,7 +223,6 @@ In Explorer and on the desktop; arrow keys go on, Space or Esc closes	בסייר
 In {} days	בעוד {} ימים
 Install	התקן
 Install and restart	התקן והפעל מחדש
-Install update	התקן עדכון
 Installed apps	יישומים מותקנים
 Installing. Windows asks for your permission for notifications…	מתקין. Windows מבקש את הרשאתך להודעות…
 Installing…	מתקין…

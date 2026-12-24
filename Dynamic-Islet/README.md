@@ -15,10 +15,6 @@ cargo build --release
 
 The release executable is `target/release/dynamic-islet.exe`.
 
-## Updates
-
-Release assets are published through the [Techy Windows repository](https://github.com/Pratham-Tech404/Techy-Windows/releases). The update feed and installer names are scoped to Dynamic Islet to avoid collisions with other Techy Windows products.
-
 ## Upstream and licence
 
 Dynamic Islet is a modified fork of [PixelPerch by Rover1218](https://github.com/Rover1218/PixelPerch). The upstream MIT licence and required copyright notices are retained in this directory. Pratham Tech's rebranding does not claim ownership of the upstream code.

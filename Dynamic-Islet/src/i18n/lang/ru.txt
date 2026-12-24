@@ -502,8 +502,6 @@ The link didn't answer: check the internet connection, or copy it again.	Ссы�
 The notch already shows the time when nothing is playing	Вырез и так показывает время, когда ничего не играет
 The picture service didn't answer	Сервис изображений не ответил
 The shelf is full	Полка заполнена
-The update couldn't be put in place. Nothing has changed.	Не удалось установить обновление. Ничего не изменилось.
-The update is being fetched again	Обновление загружается повторно
 The weather service didn't answer	Сервис погоды не ответил
 The window couldn't be opened.	Не удалось открыть окно.
 Theme	Тема
@@ -513,7 +511,6 @@ Themes without an accent of their own use it, and follow when it changes	Тем�
 Then go to another folder or app and drag them out again	Затем перейдите в другую папку или приложение и перетащите их туда
 There is no room for the pictures	Недостаточно места для изображений
 There is no room to work in	Не удалось создать временную папку
-There is no update	Обновлений нет
 There is no wallpaper of your own to go back to	Нет ваших собственных обоев, чтобы вернуться к ним
 These never pop up	Уведомления этих приложений не всплывают на острове
 Thin line	Тонкая линия
@@ -556,8 +553,6 @@ Until {}	До {}
 Untitled window	Окно без названия
 Up to 8 calendars can be followed.	Можно подписаться не более чем на 8 календарей.
 Update	Обновить
-Update ready	Обновление готово
-Updated	Обновлено
 Use PixelPerch's taskbar	Использовать панель задач PixelPerch
 VPN	VPN
 Version {}	Версия {}
@@ -650,7 +645,6 @@ under 1 min	менее 1 мин
 {} videos	Видео: {}
 {} — {} windows	{} — окон: {}
 {}, feels like {}	{}, ощущается как {}
-{}: open the island and click Update	{}: откройте остров и нажмите «Обновить»
 {}d	{} дн.
 {}h	{} ч
 {}m	{} мин

@@ -2,6 +2,7 @@
 
 use crate::layout::RectF;
 use crate::panels::PanelId;
+use crate::ui::hit::{Action, HitRegion};
 use crate::ui::painter::Painter;
 
 pub const TAB_ROW_HEIGHT: f32 = 40.0;

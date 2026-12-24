@@ -70,7 +70,6 @@ Caps Lock	Caps Lock
 Cast	העברה
 Change	שנה
 Changing…	משנה…
-Check for updates	בדוק אם יש עדכונים
 Checking the link…	בודק את הקישור…
 Choose files	בחר קבצים
 City	עיר
@@ -193,7 +192,6 @@ General	כללי
 Get LibreOffice	הורד את LibreOffice
 Getting today's pictures…	מוריד את התמונות של היום…
 Ghibli	ג'יבלי
-GitHub couldn't be asked	לא ניתן היה לפנות ל-GitHub
 Glass	זכוכית
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, ‏Outlook או Todoist, לפי הקישור הסודי שלהם
 Graphite	גרפיט
@@ -268,7 +266,6 @@ Loading controls…	טוען פקדים…
 Local Security Policy	מדיניות אבטחה מקומית
 Location	מיקום
 Lock screen	מסך נעילה
-Look for updates	חפש עדכונים
 Looking for apps on this PC…	מחפש יישומים במחשב זה…
 Looking outside…	בודק מה קורה בחוץ…
 Looking…	מחפש…
@@ -381,7 +378,6 @@ Office couldn't be started	לא ניתן היה להפעיל את Office
 Office couldn't convert that file	Office לא הצליח להמיר את הקובץ
 Office took too long	Office לקח יותר מדי זמן
 On	מופעל
-On GitHub, every hour; they are installed when you say so	ב-GitHub, כל שעה; הם מותקנים רק כשתבקש
 On the closed island, between the cover and the bars	באי הסגור, בין העטיפה לפסים
 On the island, 10 minutes before each one starts	באי, 10 דקות לפני תחילת כל אחד
 On the left, under “Settings for my calendars”, pick a calendar.	בצד שמאל, תחת "Settings for my calendars", בחר לוח שנה.
@@ -629,8 +625,6 @@ Up to 8 calendars can be followed.	ניתן לעקוב אחר עד 8 לוחות 
 Update	עדכן
 Update ready	העדכון מוכן
 Updated	עודכן
-Updates	עדכונים
-Updates come from the Microsoft Store	העדכונים מגיעים מ-Microsoft Store
 Use PixelPerch's taskbar	השתמש בשורת המשימות של PixelPerch
 VPN	VPN
 Version {}	גרסה {}

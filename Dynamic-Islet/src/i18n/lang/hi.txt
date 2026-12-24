@@ -502,8 +502,6 @@ The link didn't answer: check the internet connection, or copy it again.	लि�
 The notch already shows the time when nothing is playing	कुछ न चलने पर नॉच पहले से समय दिखाता है
 The picture service didn't answer	चित्र सेवा ने जवाब नहीं दिया
 The shelf is full	शेल्फ़ भर गया है
-The update couldn't be put in place. Nothing has changed.	अपडेट लागू नहीं किया जा सका। कुछ नहीं बदला।
-The update is being fetched again	अपडेट फिर से लाया जा रहा है
 The weather service didn't answer	मौसम सेवा ने जवाब नहीं दिया
 The window couldn't be opened.	विंडो खोली नहीं जा सकी।
 Theme	थीम
@@ -513,7 +511,6 @@ Themes without an accent of their own use it, and follow when it changes	जि�
 Then go to another folder or app and drag them out again	फिर किसी दूसरे फ़ोल्डर या ऐप में जाकर उन्हें फिर से बाहर खींचें
 There is no room for the pictures	चित्रों के लिए जगह नहीं है
 There is no room to work in	अस्थायी फ़ोल्डर नहीं बनाया जा सका
-There is no update	कोई अपडेट नहीं है
 There is no wallpaper of your own to go back to	वापस जाने के लिए आपका अपना कोई वॉलपेपर नहीं है
 These never pop up	इन ऐप्स की सूचनाएँ आइलैंड पर पॉप अप नहीं होंगी
 Thin line	पतली लाइन
@@ -556,8 +553,6 @@ Until {}	{} तक
 Untitled window	बिना शीर्षक की विंडो
 Up to 8 calendars can be followed.	अधिकतम 8 कैलेंडर फ़ॉलो किए जा सकते हैं।
 Update	अपडेट
-Update ready	अपडेट तैयार है
-Updated	अपडेट हो गया
 Use PixelPerch's taskbar	PixelPerch का टास्कबार उपयोग करें
 VPN	VPN
 Version {}	संस्करण {}
@@ -650,7 +645,6 @@ under 1 min	1 मिनट से कम
 {} videos	{} वीडियो
 {} — {} windows	{} — {} विंडो
 {}, feels like {}	{}, महसूस होता है {}
-{}: open the island and click Update	{}: आइलैंड खोलें और अपडेट पर क्लिक करें
 {}d	{}दि
 {}h	{}घं
 {}m	{}मि

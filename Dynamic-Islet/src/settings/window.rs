@@ -45,7 +45,6 @@ use crate::i18n::{tr, trf};
 use crate::layout::RectF;
 use crate::log;
 use crate::render::device::RenderDevice;
-use crate::update::Status;
 use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
 use crate::ui::touch;
 
@@ -117,8 +116,6 @@ enum Hit {
     Project,
     Support,
     Channel,
-    CheckUpdate,
-    InstallUpdate,
     Cal(CalHit),
     Apps(AppsHit),
 }
@@ -643,15 +640,10 @@ impl Win {
             }
             Hit::Restore => {
                 if backup::restore() {
-                    crate::update::ask_restart();
+                    crate::commands::ask_restart();
                 }
             }
             Hit::ForgetBackup => backup::forget(),
-            Hit::Project => shell_open(crate::update::PAGE),
-            Hit::Support => shell_open(crate::update::SPONSOR),
-            Hit::Channel => shell_open(crate::update::CHANNEL),
-            Hit::CheckUpdate => crate::update::check_now(),
-            Hit::InstallUpdate => crate::update::ask_install(),
             Hit::Slider(i, track) => {
                 unsafe {
                     SetCapture(self.hwnd);
@@ -957,7 +949,6 @@ impl View {
             }
             Control::DataFolder => draw_data(p, &self.ptr, r, hits),
             Control::Backup => draw_backup(p, &self.ptr, r, &backup::state(), hits),
-            Control::Updates => draw_updates(p, &self.ptr, r, &crate::update::status(), hits),
             Control::Language => self.draw_languages(p, r, hits),
             Control::Calendars => {
                 let mut cal = Vec::new();
@@ -1194,10 +1185,6 @@ fn row_height(r: &Row, w: f32, cfg: &Config) -> f32 {
         Control::Muted | Control::Skipped => 100.0,
         Control::DataFolder => 150.0,
         Control::Backup => if backup_words(&backup::state()).is_some() { 134.0 } else { 108.0 },
-        Control::Updates => {
-            let rows = button_rows(&update_buttons(&crate::update::status()).map(|(label, _)| label), w - 2.0 * INSET).last().map_or(0, |last| *last);
-            112.0 + rows as f32 * BUTTON_ROW
-        }
         Control::Calendars => calendars::height(feeds::feeds().len()),
         Control::Language => language_height(w),
         _ if r.desc.is_empty() => ROW_H,
@@ -1262,51 +1249,6 @@ fn draw_backup(p: &mut Painter, ptr: &Pointer, r: RectF, s: &backup::State, hits
         let st = TextStyle { size: 12.0, color: faint(0xD8), ..TextStyle::default() };
         p.text(words, RectF { x: r.x + INSET, y: r.y + 104.0, w: r.w - 2.0 * INSET, h: 18.0 }, &st);
     }
-}
-
-/// Where things stand (if there is anything to say), and what the button is for.
-fn update_words(s: &Status) -> (Option<String>, &'static str, Hit) {
-    let check = |words: &str| ((!words.is_empty()).then(|| words.to_string()), tr("Check for updates"), Hit::CheckUpdate);
-    match s {
-        Status::Unknown if crate::store::STORE => check(tr("Updates come from the Microsoft Store")),
-        Status::Unknown => check(""),
-        Status::Looking => check(tr("Looking…")),
-        Status::Latest => check(tr("This is the newest")),
-        Status::Trouble => check(tr("GitHub couldn't be asked")),
-        Status::Ready(o) => (Some(trf("{} is ready", &[&o.version])), tr("Install and restart"), Hit::InstallUpdate),
-    }
-}
-
-fn draw_updates(p: &mut Painter, ptr: &Pointer, r: RectF, status: &Status, hits: &mut Vec<(RectF, Hit)>) {
-    let (words, ..) = update_words(status);
-    let st = TextStyle { size: 12.0, color: faint(0xD8), ..TextStyle::default() };
-    let version = trf("Version {}", &[&env!("CARGO_PKG_VERSION")]);
-    let line = match words {
-        Some(w) => format!("{version} · {w}"),
-        None => version,
-    };
-    p.text(&line, RectF { x: r.x + INSET, y: r.y + 40.0, w: r.w - 2.0 * INSET, h: 18.0 }, &st);
-    let all = update_buttons(status);
-    let rows = button_rows(&all.each_ref().map(|(label, _)| *label), r.w - 2.0 * INSET);
-    let mut x = r.x + INSET;
-    for (i, (label, hit)) in all.into_iter().enumerate() {
-        if i > 0 && rows[i] != rows[i - 1] {
-            x = r.x + INSET;
-        }
-        let b = widgets::button(p, ptr, x, r.y + 68.0 + rows[i] as f32 * BUTTON_ROW, label);
-        hits.push((b, hit));
-        x += b.w + BUTTON_GAP;
-    }
-}
-
-const BUTTON_GAP: f32 = 10.0;
-/// From one line of buttons to the next.
-const BUTTON_ROW: f32 = 40.0;
-
-/// The buttons under the version.
-fn update_buttons(status: &Status) -> [(&'static str, Hit); 3] {
-    let (_, label, hit) = update_words(status);
-    [(label, hit), (tr("Project page"), Hit::Project), ("YouTube", Hit::Channel)]
 }
 
 /// Which line each button goes on in a card `w` wide. The widths are

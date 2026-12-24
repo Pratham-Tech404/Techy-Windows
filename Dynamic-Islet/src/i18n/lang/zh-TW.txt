@@ -75,7 +75,6 @@ Caps Lock	大寫鎖定
 Cast	投放
 Change	更改
 Changing…	正在更改…
-Check for updates	檢查更新
 Checking the link…	正在檢查連結…
 Choose files	選擇檔案
 City	城市
@@ -182,7 +181,6 @@ General	一般
 Get LibreOffice	取得 LibreOffice
 Getting today's pictures…	正在取得今日圖片…
 Ghibli	吉卜力
-GitHub couldn't be asked	無法連線到 GitHub
 Glass	玻璃
 Google Calendar, Outlook or Todoist, by their secret link	透過私密連結新增 Google 日曆、Outlook 或 Todoist
 Graphite	石墨
@@ -247,7 +245,6 @@ Live captions	即時字幕
 Loading controls…	正在載入控制元件…
 Location	位置
 Lock screen	鎖定畫面
-Look for updates	自動檢查更新
 Looking outside…	正在取得天氣…
 Looking…	正在查詢…
 Looking… Windows may ask for your location first	正在查詢… Windows 可能會先請求你的位置
@@ -346,7 +343,6 @@ Office couldn't be started	無法啟動 Office
 Office couldn't convert that file	Office 無法轉換該檔案
 Office took too long	Office 花費時間過長
 On	開
-On GitHub, every hour; they are installed when you say so	每小時在 GitHub 上檢查一次；經你同意後才安裝
 On the island, 10 minutes before each one starts	在每個活動開始前 10 分鐘顯示在靈動島上
 On the left, under “Settings for my calendars”, pick a calendar.	在左側的「我的日曆設定」下，選擇一個日曆。
 One moment	請稍候
@@ -563,8 +559,6 @@ Up to 8 calendars can be followed.	最多可追蹤 8 個行事曆。
 Update	更新
 Update ready	更新已就緒
 Updated	已更新
-Updates	更新
-Updates come from the Microsoft Store	更新來自 Microsoft Store
 Use PixelPerch's taskbar	使用 PixelPerch 的工作列
 VPN	VPN
 Version {}	版本 {}

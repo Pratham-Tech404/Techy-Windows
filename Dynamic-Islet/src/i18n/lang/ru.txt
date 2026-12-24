@@ -75,7 +75,6 @@ Caps Lock	Caps Lock
 Cast	Трансляция
 Change	Изменить
 Changing…	Изменение…
-Check for updates	Проверить обновления
 Checking the link…	Проверка ссылки…
 Choose files	Выбрать файлы
 City	Город
@@ -182,7 +181,6 @@ General	Общие
 Get LibreOffice	Скачать LibreOffice
 Getting today's pictures…	Загрузка изображений дня…
 Ghibli	Ghibli
-GitHub couldn't be asked	Не удалось связаться с GitHub
 Glass	Стекло
 Google Calendar, Outlook or Todoist, by their secret link	Google Календарь, Outlook или Todoist по секретной ссылке
 Graphite	Графит
@@ -247,7 +245,6 @@ Live captions	Динамические субтитры
 Loading controls…	Загрузка элементов управления…
 Location	Расположение
 Lock screen	Экран блокировки
-Look for updates	Искать обновления
 Looking outside…	Смотрим в окно…
 Looking…	Поиск…
 Looking… Windows may ask for your location first	Поиск… Windows может сначала запросить ваше расположение
@@ -346,7 +343,6 @@ Office couldn't be started	Не удалось запустить Office
 Office couldn't convert that file	Office не удалось преобразовать этот файл
 Office took too long	Office слишком долго не отвечал
 On	Вкл.
-On GitHub, every hour; they are installed when you say so	На GitHub, каждый час; устанавливаются по вашей команде
 On the island, 10 minutes before each one starts	На острове, за 10 минут до начала каждого
 On the left, under “Settings for my calendars”, pick a calendar.	Слева в разделе «Настройки моих календарей» выберите календарь.
 One moment	Минутку
@@ -563,8 +559,6 @@ Up to 8 calendars can be followed.	Можно подписаться не бол
 Update	Обновить
 Update ready	Обновление готово
 Updated	Обновлено
-Updates	Обновления
-Updates come from the Microsoft Store	Обновления приходят из Microsoft Store
 Use PixelPerch's taskbar	Использовать панель задач PixelPerch
 VPN	VPN
 Version {}	Версия {}

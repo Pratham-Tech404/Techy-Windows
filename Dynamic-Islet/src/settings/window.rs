@@ -1250,24 +1250,6 @@ fn draw_backup(p: &mut Painter, ptr: &Pointer, r: RectF, s: &backup::State, hits
     }
 }
 
-/// Which line each button goes on in a card `w` wide. The widths are
-/// estimates on the large side, so none reaches past the card.
-fn button_rows(labels: &[&str], w: f32) -> Vec<usize> {
-    let width = |s: &str| 40.0 + s.chars().map(|c| if c as u32 >= 0x2E80 { 13.5 } else { 7.5 }).sum::<f32>();
-    let (mut x, mut row) = (0.0, 0);
-    labels
-        .iter()
-        .map(|s| {
-            let b = width(s);
-            if x > 0.0 && x + b > w {
-                (x, row) = (0.0, row + 1);
-            }
-            x += b + BUTTON_GAP;
-            row
-        })
-        .collect()
-}
-
 /// What a theme card says: the built-in ones in the current language,
 /// one of the user's own as it is named.
 fn theme_name(name: &str) -> String {
@@ -1488,13 +1470,6 @@ mod tests {
         narrow.size = (MIN_W, MIN_H - 32.0);
         let mut hits = Vec::new();
         crate::ui::painter::shot::take("settings-narrow", MIN_W as u32, (MIN_H - 32.0) as u32, |p| narrow.draw(p, true, &mut hits));
-    }
-
-    #[test]
-    fn buttons_that_dont_fit_go_on_the_next_line() {
-        assert_eq!(button_rows(&labels, 900.0), [0, 0, 0]);
-        assert_eq!(button_rows(&labels, 460.0), [0, 0, 0]);
-        assert_eq!(button_rows(&labels, 10.0), [0, 1, 2], "one a line at worst, never an empty line");
     }
 
     #[test]

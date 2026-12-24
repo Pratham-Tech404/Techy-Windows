@@ -209,7 +209,6 @@ In Explorer and on the desktop; arrow keys go on, Space or Esc closes	エクス�
 In {} days	{} 日後
 Install	インストール
 Install and restart	インストールして再起動
-Install update	更新をインストール
 Installed apps	インストールされているアプリ
 Installing. Windows asks for your permission for notifications…	インストール中です。Windows から通知の許可を求められます…
 Installing…	インストール中…

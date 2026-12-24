@@ -113,9 +113,6 @@ enum Hit {
     ChooseBackup,
     Restore,
     ForgetBackup,
-    Project,
-    Support,
-    Channel,
     Cal(CalHit),
     Apps(AppsHit),
 }
@@ -1493,7 +1490,6 @@ mod tests {
 
     #[test]
     fn buttons_that_dont_fit_go_on_the_next_line() {
-        let labels = ["Check for updates", "Project page", "YouTube"];
         assert_eq!(button_rows(&labels, 900.0), [0, 0, 0]);
         assert_eq!(button_rows(&labels, 460.0), [0, 0, 0]);
         assert_eq!(button_rows(&labels, 10.0), [0, 1, 2], "one a line at worst, never an empty line");

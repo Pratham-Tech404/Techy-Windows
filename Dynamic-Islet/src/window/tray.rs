@@ -195,10 +195,9 @@ mod tests {
     #[test]
     fn app_menu_offers_only_the_other_taskbar() {
         for enabled in [true, false] {
-                let entries = menu_items(false, enabled);
-                let actions: Vec<_> = entries.iter().filter(|(id, _)| matches!(*id, ID_SHOW_TASKBAR | ID_USE_PIXELPERCH)).copied().collect();
-                assert_eq!(actions, [if enabled { (ID_SHOW_TASKBAR, "Show Windows taskbar") } else { (ID_USE_PIXELPERCH, "Use Dynamic Islet's taskbar") }]);
-            }
+            let entries = menu_items(false, enabled);
+            let actions: Vec<_> = entries.iter().filter(|(id, _)| matches!(*id, ID_SHOW_TASKBAR | ID_USE_PIXELPERCH)).copied().collect();
+            assert_eq!(actions, [if enabled { (ID_SHOW_TASKBAR, "Show Windows taskbar") } else { (ID_USE_PIXELPERCH, "Use Dynamic Islet's taskbar") }]);
         }
         assert!(menu_items(false, true).iter().any(|(_, s)| *s == "Show Windows taskbar"));
         assert!(!menu_items(false, false).iter().any(|(_, s)| *s == "Show Windows taskbar"));

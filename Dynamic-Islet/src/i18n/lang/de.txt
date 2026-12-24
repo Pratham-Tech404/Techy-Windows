@@ -502,8 +502,6 @@ The link didn't answer: check the internet connection, or copy it again.	Der Lin
 The notch already shows the time when nothing is playing	Die Notch zeigt bereits die Uhrzeit, wenn nichts läuft
 The picture service didn't answer	Der Bilderdienst antwortet nicht
 The shelf is full	Die Ablage ist voll
-The update couldn't be put in place. Nothing has changed.	Das Update konnte nicht eingespielt werden. Es hat sich nichts geändert.
-The update is being fetched again	Das Update wird erneut geladen
 The weather service didn't answer	Der Wetterdienst antwortet nicht
 The window couldn't be opened.	Das Fenster konnte nicht geöffnet werden.
 Theme	Design
@@ -513,7 +511,6 @@ Themes without an accent of their own use it, and follow when it changes	Designs
 Then go to another folder or app and drag them out again	Dann in einen anderen Ordner oder eine App wechseln und sie wieder herausziehen
 There is no room for the pictures	Kein Platz für die Bilder
 There is no room to work in	Temporärer Ordner konnte nicht erstellt werden
-There is no update	Kein Update vorhanden
 There is no wallpaper of your own to go back to	Kein eigener Hintergrund zum Wiederherstellen
 These never pop up	Für diese Apps erscheinen keine Pop-ups in der Insel
 Thin line	Dünne Linie
@@ -556,8 +553,6 @@ Until {}	Bis {}
 Untitled window	Fenster ohne Titel
 Up to 8 calendars can be followed.	Bis zu 8 Kalender können abonniert werden.
 Update	Update
-Update ready	Update bereit
-Updated	Aktualisiert
 Use PixelPerch's taskbar	Taskleiste von PixelPerch verwenden
 VPN	VPN
 Version {}	Version {}
@@ -650,7 +645,6 @@ under 1 min	unter 1 Min.
 {} videos	{} Videos
 {} — {} windows	{} — {} Fenster
 {}, feels like {}	{}, gefühlt {}
-{}: open the island and click Update	{}: Öffnen Sie die Insel und klicken Sie auf „Update“
 {}d	{} Tg.
 {}h	{} Std.
 {}m	{} Min.

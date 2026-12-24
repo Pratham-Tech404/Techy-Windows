@@ -39,7 +39,7 @@ mod taskmgr;
 mod todo;
 mod tools;
 mod ui;
-mod update;
+mod commands;
 mod wallpaper;
 mod widgets;
 mod window;

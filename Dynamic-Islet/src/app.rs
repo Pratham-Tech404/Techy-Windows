@@ -485,6 +485,7 @@ fn read_config_text() -> String {
 impl App {
     pub fn new(cfg: Config, tx: EventSender, rx: Receiver<AppEvent>, mutex: HANDLE) -> Result<Self> {
         let hwnd = tx.hwnd();
+        crate::commands::init(&tx);
         let dev = RenderDevice::new()?;
         let mut visual = IslandVisual::new(&dev, hwnd)?;
         visual.content_from_island();

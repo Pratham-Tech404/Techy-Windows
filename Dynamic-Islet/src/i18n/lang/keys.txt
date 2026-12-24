@@ -224,7 +224,6 @@ In Explorer and on the desktop; arrow keys go on, Space or Esc closes
 In {} days
 Install
 Install and restart
-Install update
 Installed apps
 Installing. Windows asks for your permission for notifications…
 Installing…

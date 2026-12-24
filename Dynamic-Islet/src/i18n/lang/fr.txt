@@ -75,7 +75,6 @@ Caps Lock	Verr. Maj
 Cast	Caster
 Change	Modifier
 Changing…	Modification…
-Check for updates	Rechercher des mises à jour
 Checking the link…	Vérification du lien…
 Choose files	Choisir des fichiers
 City	Ville
@@ -182,7 +181,6 @@ General	Général
 Get LibreOffice	Obtenir LibreOffice
 Getting today's pictures…	Récupération des images du jour…
 Ghibli	Ghibli
-GitHub couldn't be asked	Impossible de contacter GitHub
 Glass	Verre
 Google Calendar, Outlook or Todoist, by their secret link	Google Agenda, Outlook ou Todoist, via leur lien secret
 Graphite	Graphite
@@ -247,7 +245,6 @@ Live captions	Sous-titres en direct
 Loading controls…	Chargement des contrôles…
 Location	Localisation
 Lock screen	Écran de verrouillage
-Look for updates	Rechercher les mises à jour
 Looking outside…	Coup d'œil dehors…
 Looking…	Recherche…
 Looking… Windows may ask for your location first	Recherche… Windows peut d'abord demander votre position
@@ -346,7 +343,6 @@ Office couldn't be started	Impossible de démarrer Office
 Office couldn't convert that file	Office n'a pas pu convertir ce fichier
 Office took too long	Office a mis trop de temps
 On	Activé
-On GitHub, every hour; they are installed when you say so	Sur GitHub, toutes les heures ; installées quand vous le décidez
 On the island, 10 minutes before each one starts	Sur l'îlot, 10 minutes avant chaque début
 On the left, under “Settings for my calendars”, pick a calendar.	À gauche, sous « Paramètres de mes agendas », choisissez un agenda.
 One moment	Un instant
@@ -563,8 +559,6 @@ Up to 8 calendars can be followed.	Vous pouvez suivre jusqu'à 8 calendriers.
 Update	Mettre à jour
 Update ready	Mise à jour prête
 Updated	Mis à jour
-Updates	Mises à jour
-Updates come from the Microsoft Store	Les mises à jour viennent du Microsoft Store
 Use PixelPerch's taskbar	Utiliser la barre des tâches de PixelPerch
 VPN	VPN
 Version {}	Version {}

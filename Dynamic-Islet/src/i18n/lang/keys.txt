@@ -64,7 +64,6 @@ Cast
 Centred
 Change
 Changing…
-Check for updates
 Checking the link…
 Choose files
 City
@@ -192,7 +191,6 @@ General
 Get LibreOffice
 Getting today's pictures…
 Ghibli
-GitHub couldn't be asked
 Glass
 Google Calendar, Outlook or Todoist, by their secret link
 Graphite
@@ -270,7 +268,6 @@ Loading controls…
 Local Security Policy
 Location
 Lock screen
-Look for updates
 Looking for apps on this PC…
 Looking outside…
 Looking…
@@ -384,7 +381,6 @@ Office couldn't be started
 Office couldn't convert that file
 Office took too long
 On
-On GitHub, every hour; they are installed when you say so
 On the closed island, between the cover and the bars
 On the island, 10 minutes before each one starts
 On the left, under “Settings for my calendars”, pick a calendar.
@@ -538,7 +534,6 @@ Start on the dock
 Start settings
 Start with Windows
 Startup apps
-Startup, updates and where the island shows
 Sticky keys
 Sticky keys aren't available
 Stopped; the rest wasn't converted

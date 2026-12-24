@@ -502,8 +502,6 @@ The link didn't answer: check the internet connection, or copy it again.	O link 
 The notch already shows the time when nothing is playing	O notch já mostra a hora quando nada está tocando
 The picture service didn't answer	O serviço de imagens não respondeu
 The shelf is full	A prateleira está cheia
-The update couldn't be put in place. Nothing has changed.	Não foi possível aplicar a atualização. Nada foi alterado.
-The update is being fetched again	A atualização está sendo baixada de novo
 The weather service didn't answer	O serviço de clima não respondeu
 The window couldn't be opened.	Não foi possível abrir a janela.
 Theme	Tema
@@ -513,7 +511,6 @@ Themes without an accent of their own use it, and follow when it changes	Temas s
 Then go to another folder or app and drag them out again	Depois vá a outra pasta ou aplicativo e arraste-os para fora
 There is no room for the pictures	Não há espaço para as imagens
 There is no room to work in	Não foi possível criar a pasta temporária
-There is no update	Não há atualização
 There is no wallpaper of your own to go back to	Não há um papel de parede seu para voltar
 These never pop up	As notificações desses apps não aparecem como pop-ups na ilha
 Thin line	Linha fina
@@ -556,8 +553,6 @@ Until {}	Até {}
 Untitled window	Janela sem título
 Up to 8 calendars can be followed.	É possível seguir até 8 calendários.
 Update	Atualizar
-Update ready	Atualização pronta
-Updated	Atualizado
 Use PixelPerch's taskbar	Usar a barra de tarefas do PixelPerch
 VPN	VPN
 Version {}	Versão {}
@@ -650,7 +645,6 @@ under 1 min	menos de 1 min
 {} videos	{} vídeos
 {} — {} windows	{} — {} janelas
 {}, feels like {}	{}, sensação de {}
-{}: open the island and click Update	{}: abra a ilha e clique em Atualizar
 {}d	{}d
 {}h	{}h
 {}m	{}min

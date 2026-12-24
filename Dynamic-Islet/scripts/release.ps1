@@ -1,11 +1,9 @@
-# Makes a release: raises the version, tests, builds the one file people
-# download and signs it for the updater.
+# Makes a release: raises the version, tests and builds the installer and portable archive.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\release.ps1 -Version 1.0.1 -Notes "What is new"
 #   ... the same with -Publish: commits, tags, pushes and puts it on GitHub
 #
-# Needs the private key made by make-keys.ps1, and for -Publish the GitHub
-# CLI (gh), signed in. Installed copies find the release within an hour.
+# For -Publish, the GitHub CLI (gh) must be signed in.
 # Since 1.4.0 always with -Arm64: ARM copies look for dynamic-islet-update-arm64.json in the
 # newest release, and find no update in one without it.
 param(
@@ -46,7 +44,6 @@ try {
     if ($new -ne $toml) { [IO.File]::WriteAllText("$root\Cargo.toml", $new) }
     Step 'Tests' { cargo test --quiet }
     Step 'Build' { cargo build --release }
-    # x64's files have the names they always had: installed copies fetch those.
     $kinds = @(@{ Name = 'x64'; End = ''; Exe = 'target\release\dynamic-islet.exe' })
     if ($Arm64) {
         Step 'Build for ARM64' { cargo build --release --target aarch64-pc-windows-msvc }
@@ -57,9 +54,7 @@ try {
     New-Item -ItemType Directory -Force $dist | Out-Null
     $files = foreach ($kind in $kinds) {
         $setup = Join-Path $dist "Dynamic-Islet-Setup$($kind.End).exe"
-        $offer = Join-Path $dist "update$($kind.End).json"
         Copy-Item $kind.Exe $setup -Force
-        & (Join-Path $PSScriptRoot 'sign-update.ps1') -File $setup -Version $Version -Out $offer -Keys $Keys | Out-Null
         # The portable copy (#31): the app in a folder of its own. Its settings
         # stay in a data folder beside it, and updates replace it where it is.
         $zip = Join-Path $dist "Dynamic-Islet-portable-$($kind.Name).zip"
@@ -75,7 +70,7 @@ try {
         [IO.File]::WriteAllBytes("$box\PixelPerch\dynamic-islet.exe", $latin.GetBytes($program.Replace($asSetup, 'packageName="PixelPerch.Personal"')))
         Compress-Archive -Path "$box\PixelPerch" -DestinationPath $zip -Force
         Remove-Item -Recurse -Force $box
-        $setup, $zip, $offer
+        $setup, $zip
     }
     Write-Host "Ready: $($files -join ', ')"
 
@@ -85,7 +80,7 @@ try {
     }
     Step 'Tag' { git tag "v$Version" }
     Step 'Push' { git push origin HEAD "v$Version" }
-    # All files at once: "latest" must never have one without the others.
+    # Publish the installer and portable archive together.
     $text = Join-Path $dist 'notes.md'
     [IO.File]::WriteAllText($text, $(if ($Notes) { $Notes } else { "PixelPerch $Version" }))
     Step 'Release' { & $Gh release create "v$Version" @files --title "PixelPerch $Version" --notes-file $text --latest }

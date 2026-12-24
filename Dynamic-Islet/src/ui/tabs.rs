@@ -13,7 +13,7 @@ const TAB_GAP: f32 = 4.0;
 /// The corners of the light around a tab's icon.
 const TAB_LIGHT_R: f32 = 9.0;
 
-/// Kept free on both sides of the tabs: an arrow to update with fits there.
+/// Room kept free on both sides of the tab row.
 const SIDE: f32 = 44.0;
 
 /// Where `tabs` tabs go: the first one's left edge, and how far it is from

@@ -139,7 +139,7 @@ pub fn pages() -> Vec<Page> {
         Page {
             title: k!("General"),
             glyph: '\u{E713}',
-            subtitle: k!("Startup and where the island shows"),
+            subtitle: k!("Startup, updates and where the island shows"),
             colour: Rgba(0x8A, 0x8F, 0x98, 0xFF),
             rows: vec![
                 row(k!("Start with Windows"), k!("Open Dynamic Islet when you sign in"), toggle("general", "start_with_windows", |c| c.general.start_with_windows)),

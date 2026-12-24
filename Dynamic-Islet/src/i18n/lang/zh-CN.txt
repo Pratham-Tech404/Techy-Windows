@@ -502,8 +502,6 @@ The link didn't answer: check the internet connection, or copy it again.	链接�
 The notch already shows the time when nothing is playing	未播放时，刘海已会显示时间
 The picture service didn't answer	图片服务无响应
 The shelf is full	文件架已满
-The update couldn't be put in place. Nothing has changed.	无法应用更新。未做任何更改。
-The update is being fetched again	正在重新下载更新
 The weather service didn't answer	天气服务无响应
 The window couldn't be opened.	无法打开窗口。
 Theme	主题
@@ -513,7 +511,6 @@ Themes without an accent of their own use it, and follow when it changes	没有�
 Then go to another folder or app and drag them out again	然后切换到其他文件夹或应用，再将其拖出
 There is no room for the pictures	没有空间存放图片
 There is no room to work in	无法创建临时文件夹
-There is no update	没有可用更新
 There is no wallpaper of your own to go back to	没有可恢复的你自己的壁纸
 These never pop up	这些应用的通知不会在灵动岛弹出
 Thin line	细线
@@ -556,8 +553,6 @@ Until {}	直到 {}
 Untitled window	无标题窗口
 Up to 8 calendars can be followed.	最多可关注 8 个日历。
 Update	更新
-Update ready	更新已就绪
-Updated	已更新
 Use PixelPerch's taskbar	使用 PixelPerch 的任务栏
 VPN	VPN
 Version {}	版本 {}
@@ -650,7 +645,6 @@ under 1 min	不到 1 分钟
 {} videos	{} 个视频
 {} — {} windows	{} — {} 个窗口
 {}, feels like {}	{}，体感 {}
-{}: open the island and click Update	{}：打开灵动岛并单击“更新”
 {}d	{}天
 {}h	{}小时
 {}m	{}分钟

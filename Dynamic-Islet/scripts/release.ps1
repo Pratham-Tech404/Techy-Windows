@@ -9,7 +9,6 @@
 param(
     [Parameter(Mandatory = $true)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
     [string]$Notes = '',
-    [string]$Keys,
     [string]$Gh = 'gh',
     # ARM64's files too (needs Visual Studio's ARM64 build tools)
     [switch]$Arm64,
@@ -17,7 +16,6 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
-if (-not $Keys) { $Keys = Join-Path (Split-Path $root) 'Dynamic-Islet-Keys' }
 # The owner's Rust; elsewhere the usual one is used.
 if (Test-Path 'E:\Rust\cargo\bin') {
     $env:RUSTUP_HOME = 'E:\Rust\rustup'; $env:CARGO_HOME = 'E:\Rust\cargo'

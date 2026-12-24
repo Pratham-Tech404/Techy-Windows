@@ -217,7 +217,6 @@ In Explorer and on the desktop; arrow keys go on, Space or Esc closes	Dosya Gezg
 In {} days	{} gün sonra
 Install	Yükle
 Install and restart	Yükle ve yeniden başlat
-Install update	Güncellemeyi yükle
 Installed apps	Yüklü uygulamalar
 Installing. Windows asks for your permission for notifications…	Yükleniyor. Windows bildirimler için izninizi istiyor…
 Installing…	Yükleniyor…

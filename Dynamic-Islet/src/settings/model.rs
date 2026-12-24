@@ -42,8 +42,6 @@ pub enum Control {
     DataFolder,
     /// Settings, notes, tasks and reminders into a file and back (#154).
     Backup,
-    /// The version, whether there is a newer one, and a button.
-    Updates,
     /// Calendars followed by their link, and how to add one.
     Calendars,
     /// The AI tab's assistants, each shown or hidden; the user's own with × (#27).
@@ -86,7 +84,6 @@ impl Control {
                 | Control::Skipped
                 | Control::DataFolder
                 | Control::Backup
-                | Control::Updates
                 | Control::Calendars
                 | Control::Language
                 | Control::AiAssistants
@@ -142,11 +139,10 @@ pub fn pages() -> Vec<Page> {
         Page {
             title: k!("General"),
             glyph: '\u{E713}',
-            subtitle: k!("Startup, updates and where the island shows"),
+            subtitle: k!("Startup and where the island shows"),
             colour: Rgba(0x8A, 0x8F, 0x98, 0xFF),
             rows: vec![
                 row(k!("Start with Windows"), k!("Open Dynamic Islet when you sign in"), toggle("general", "start_with_windows", |c| c.general.start_with_windows)),
-                row(k!("Look for updates"), k!("On GitHub, every hour; they are installed when you say so"), toggle("general", "updates", |c| c.general.updates)),
                 row(
                     k!("Show tray icon"),
                     k!("Without it, right-click the island for Settings and Quit"),

@@ -641,8 +641,6 @@ Up to 8 calendars can be followed.
 Update
 Update ready
 Updated
-Updates
-Updates come from the Microsoft Store
 Use PixelPerch's taskbar
 VPN
 Version {}
